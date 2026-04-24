@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="亮亮卤肉饭 - 湖北武汉洪山区正宗台湾卤肉饭">
+    <title>亮亮卤肉饭 | 湖北武汉洪山区正宗台湾卤肉饭</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        body { font-family: 'Noto Sans SC', system-ui, sans-serif; }
+        .hero-bg { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/id/292/1920/1080'); }
+        .nav-link { transition: all 0.3s; }
+        .nav-link:hover { color: #f59e0b; transform: translateY(-2px); }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15); }
+    </style>
+</head>
+<body class="bg-amber-50 text-amber-950">
+
+    <!-- 导航栏 -->
+    <nav class="bg-white border-b shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bowl-rice text-3xl text-amber-600"></i>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight">亮亮卤肉饭</h1>
+                    <p class="text-xs -mt-1 text-amber-600">正宗台湾风味</p>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-lg">
+                <a href="#home" class="nav-link font-medium">首页</a>
+                <a href="#menu" class="nav-link font-medium">菜单</a>
+                <a href="#about" class="nav-link font-medium">关于我们</a>
+                <a href="#gallery" class="nav-link font-medium">画廊</a>
+                <a href="#order" class="nav-link font-medium">在线订购</a>
+                <a href="#contact" class="nav-link font-medium">联系我们</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleCart()" class="relative flex items-center gap-2 hover:text-amber-600 transition-colors">
+                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                    <span class="hidden md:inline font-medium">购物车</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-4">
+            <div class="flex flex-col gap-4 text-lg">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-2">首页</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="py-2">菜单</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2">关于我们</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-2">画廊</a>
+                <a href="#order" onclick="toggleMobileMenu()" class="py-2">在线订购</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2">联系我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区 -->
+    <section id="home" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-6xl md:text-7xl font-bold mb-4 tracking-tighter">亮亮卤肉饭</h2>
+            <p class="text-3xl md:text-4xl mb-8">正宗台湾秘制 · 卤香四溢</p>
+            <p class="max-w-xl mx-auto text-xl mb-12">湖北武汉洪山区本地老店，用心熬制十余年，每一口都是家的味道</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="bg-amber-600 hover:bg-amber-700 px-10 py-5 rounded-2xl text-2xl font-semibold transition-colors inline-flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-utensils"></i> 浏览菜单
+                </a>
+                <a href="#order" class="border-2 border-white hover:bg-white hover:text-amber-950 px-10 py-5 rounded-2xl text-2xl font-semibold transition-colors inline-flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-cart-plus"></i> 立即订购
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-amber-600 font-medium text-sm tracking-widest">SINCE 2018</span>
+                    <h2 class="text-5xl font-bold mt-3 mb-6">我们的故事</h2>
+                    <p class="text-xl leading-relaxed text-amber-800">亮亮卤肉饭源自台湾嘉义传统小吃摊。我们坚持选用台湾进口猪五花肉，以祖传秘制卤汁慢火熬煮8小时以上，肉质软烂入味，肥而不腻。2022年落户湖北武汉洪山区，为本地食客带来最地道的台湾街头美味。</p>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/id/431/800/600" alt="亮亮卤肉饭店内" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 菜单部分（使用网络图片） -->
+    <section id="menu" class="py-20 bg-amber-950 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-5xl font-bold">精选菜单</h2>
+                    <p class="text-amber-300">每日新鲜现做 · 限量供应</p>
+                </div>
+                <div class="flex gap-2 mt-6 md:mt-0 flex-wrap">
+                    <button onclick="filterCategory('all')" id="cat-all" class="category-btn active px-6 py-3 rounded-3xl bg-amber-600 text-white font-medium">全部</button>
+                    <button onclick="filterCategory('rice')" id="cat-rice" class="category-btn px-6 py-3 rounded-3xl hover:bg-amber-700">饭类</button>
+                    <button onclick="filterCategory('noodle')" id="cat-noodle" class="category-btn px-6 py-3 rounded-3xl hover:bg-amber-700">面类</button>
+                    <button onclick="filterCategory('side')" id="cat-side" class="category-btn px-6 py-3 rounded-3xl hover:bg-amber-700">小菜</button>
+                    <button onclick="filterCategory('drink')" id="cat-drink" class="category-btn px-6 py-3 rounded-3xl hover:bg-amber-700">汤饮</button>
+                </div>
+            </div>
+
+            <div id="menu-grid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+                <!-- JS 动态渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊（网络卤肉饭图片） -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12">美食画廊</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/292/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/431/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/133/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/201/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/312/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/670/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/866/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+                <img onclick="showLightbox(this)" src="https://picsum.photos/id/1015/600/600" alt="" class="rounded-3xl cursor-pointer hover:scale-105 transition-transform">
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线订购 -->
+    <section id="order" class="py-20 bg-amber-100">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-4">在线订购</h2>
+            <p class="text-2xl text-amber-700 mb-12">加入购物车，随时享用</p>
+        </div>
+    </section>
+
+    <!-- 顾客评价 -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12">顾客心声</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-amber-50 p-8 rounded-3xl">
+                    <p class="italic">"卤肉超级入味，饭粒粒香！每天午餐必点，强烈推荐！"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-amber-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">陈小姐 · 洪山区</div>
+                            <div class="text-amber-600 text-sm">2026年4月</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 p-8 rounded-3xl">
+                    <p class="italic">"外带也很快，卤蛋完美，汤底鲜美，下次要带同事一起来！"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-amber-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">李先生 · 武汉</div>
+                            <div class="text-amber-600 text-sm">2026年4月</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 p-8 rounded-3xl">
+                    <p class="italic">"环境干净，服务贴心，味道完全不输台湾本店！"</p>
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-amber-300 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">张太太 · 洪山区</div>
+                            <div class="text-amber-600 text-sm">2026年3月</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-amber-950 text-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-5xl font-bold mb-8">联系我们</h2>
+                <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm mb-2">您的姓名</label>
+                        <input type="text" id="name" required class="w-full px-6 py-4 rounded-3xl bg-white/10 border border-white/30 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm mb-2">电话</label>
+                            <input type="tel" id="phone" required class="w-full px-6 py-4 rounded-3xl bg-white/10 border border-white/30 focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">邮箱</label>
+                            <input type="email" id="email" class="w-full px-6 py-4 rounded-3xl bg-white/10 border border-white/30 focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2">留言内容</label>
+                        <textarea id="message" rows="5" required class="w-full px-6 py-4 rounded-3xl bg-white/10 border border-white/30 focus:outline-none focus:border-amber-400"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-5 text-xl font-semibold bg-amber-600 hover:bg-amber-700 rounded-3xl transition-colors">发送留言</button>
+                </form>
+            </div>
+            
+            <div>
+                <h3 class="text-2xl font-medium mb-6">门店信息</h3>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <i class="fa-solid fa-location-dot text-3xl text-amber-400 mt-1"></i>
+                        <div>
+                            <p class="font-medium">武汉市洪山区珞喻路XXX号（具体地址请替换）</p>
+                            <p class="text-amber-400 text-sm">（近光谷步行街，欢迎到店品尝）</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i class="fa-solid fa-phone text-3xl text-amber-400 mt-1"></i>
+                        <div>
+                            <p class="font-medium">+86 027-XXXXXXX</p>
+                            <p class="text-amber-400 text-sm">营业时间：11:00 - 21:30（每日）</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 rounded-3xl overflow-hidden border border-white/30">
+                        <div class="bg-amber-900 h-80 flex items-center justify-center text-amber-400 text-xl font-medium">
+                            武汉洪山区地图<br>（实际部署可嵌入高德地图或百度地图 iframe）
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-black text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center gap-8 text-4xl mb-8">
+                <i class="fa-brands fa-weixin hover:text-amber-400 cursor-pointer"></i>
+                <i class="fa-brands fa-instagram hover:text-amber-400 cursor-pointer"></i>
+                <i class="fa-brands fa-facebook hover:text-amber-400 cursor-pointer"></i>
+            </div>
+            <p class="text-amber-400">© 2026 亮亮卤肉饭 版权所有 | 湖北武汉洪山区</p>
+            <p class="text-xs mt-4 text-amber-700">本网站为演示代码，仅供参考。</p>
+        </div>
+    </footer>
+
+    <!-- 购物车模态框（保持原有完整功能） -->
+    <div id="cart-modal" onclick="if(event.target.id==='cart-modal')toggleCart()" class="hidden fixed inset-0 bg-black/70 flex items-end md:items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white text-amber-950 w-full max-w-lg rounded-t-3xl md:rounded-3xl p-8 max-h-[90vh] overflow-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-3xl font-bold">购物车</h3>
+                <button onclick="toggleCart()" class="text-3xl">✕</button>
+            </div>
+            <div id="cart-items" class="space-y-6 mb-8"></div>
+            <div class="border-t pt-6">
+                <div class="flex justify-between text-2xl font-medium mb-2">
+                    <span>总计</span>
+                    <span id="cart-total">$0</span>
+                </div>
+                <button onclick="checkout()" class="w-full py-6 bg-amber-600 hover:bg-amber-700 text-white text-2xl font-bold rounded-3xl transition-colors">立即结账</button>
+                <p onclick="toggleCart()" class="text-center text-sm text-amber-600 mt-6 cursor-pointer hover:underline">继续选购</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div onclick="if(event.target.id==='lightbox')hideLightbox()" id="lightbox" class="hidden fixed inset-0 bg-black/90 z-[10000] flex items-center justify-center">
+        <img id="lightbox-img" class="max-h-[90vh] max-w-[90vw] rounded-3xl">
+    </div>
+
+    <script>
+        // 菜单数据（图片均来自网络）
+        let menuData = [
+            { id:1, category:'rice', name:'经典卤肉饭', price:38, desc:'软烂卤肉 + 香米饭 + 卤蛋', img:'https://picsum.photos/id/292/400/300' },
+            { id:2, category:'rice', name:'卤蛋双拼卤肉饭', price:45, desc:'双份卤肉 + 溏心蛋', img:'https://picsum.photos/id/431/400/300' },
+            { id:3, category:'noodle', name:'卤肉干拌面', price:42, desc:'劲道面条 + 秘制卤汁', img:'https://picsum.photos/id/133/400/300' },
+            { id:4, category:'rice', name:'香菇卤肉饭', price:40, desc:'鲜香菇 + 卤肉', img:'https://picsum.photos/id/201/400/300' },
+            { id:5, category:'side', name:'卤豆干', price:18, desc:'五香入味', img:'https://picsum.photos/id/312/400/300' },
+            { id:6, category:'side', name:'烫青菜', price:15, desc:'季节蔬菜', img:'https://picsum.photos/id/670/400/300' },
+            { id:7, category:'drink', name:'招牌酸梅汤', price:12, desc:'解腻消暑', img:'https://picsum.photos/id/866/400/300' },
+            { id:8, category:'noodle', name:'卤肉汤面', price:44, desc:'热汤 + 卤肉', img:'https://picsum.photos/id/1015/400/300' },
+            { id:9, category:'drink', name:'冬瓜茶', price:10, desc:'清甜解腻', img:'https://picsum.photos/id/201/400/300' },
+            { id:10, category:'side', name:'卤蛋', price:8, desc:'单颗', img:'https://picsum.photos/id/292/400/300' }
+        ]
+        
+        let cart = []
+        
+        function renderMenu(filteredMenu) {
+            const container = document.getElementById('menu-grid')
+            container.innerHTML = ''
+            filteredMenu.forEach(item => {
+                const card = document.createElement('div')
+                card.className = 'bg-white rounded-3xl overflow-hidden shadow-lg card-hover text-amber-950'
+                card.innerHTML = `
+                    <img src="${item.img}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h4 class="text-2xl font-medium">${item.name}</h4>
+                            <span class="text-3xl font-bold text-amber-600">$${item.price}</span>
+                        </div>
+                        <p class="text-amber-600 mt-1 mb-6">${item.desc}</p>
+                        <button onclick="addToCart(${item.id});" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-4 rounded-2xl font-semibold flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-cart-plus"></i> 加入购物车
+                        </button>
+                    </div>
+                `
+                container.appendChild(card)
+            })
+            if (filteredMenu.length === 0) {
+                container.innerHTML = `<p class="col-span-full text-center py-12 text-amber-400 text-xl">暂无该分类菜品</p>`
+            }
+        }
+        
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active', 'bg-amber-600', 'text-white'))
+            if (cat === 'all') {
+                document.getElementById('cat-all').classList.add('active', 'bg-amber-600', 'text-white')
+                renderMenu(menuData)
+            } else {
+                const btn = document.getElementById(`cat-${cat}`)
+                if (btn) btn.classList.add('active', 'bg-amber-600', 'text-white')
+                const filtered = menuData.filter(item => item.category === cat)
+                renderMenu(filtered)
+            }
+        }
+        
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id)
+            const existing = cart.find(cartItem => cartItem.id === id)
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1
+            } else {
+                cart.push({ ...item, quantity: 1 })
+            }
+            updateCartCount()
+            const toast = document.createElement('div')
+            toast.style.cssText = 'position:fixed; bottom:20px; right:20px; background:#f59e0b; color:white; padding:16px 24px; border-radius:9999px; box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.2);'
+            toast.textContent = `已添加 ${item.name}`
+            document.body.appendChild(toast)
+            setTimeout(() => toast.remove(), 2000)
+        }
+        
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0)
+            document.getElementById('cart-count').textContent = count
+        }
+        
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal')
+            const container = document.getElementById('cart-items')
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden')
+                renderCart()
+            } else {
+                modal.classList.add('hidden')
+            }
+        }
+        
+        function renderCart() {
+            const container = document.getElementById('cart-items')
+            container.innerHTML = ''
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center py-12 text-amber-400">购物车为空</p>`
+                document.getElementById('cart-total').textContent = '$0'
+                return
+            }
+            let total = 0
+            cart.forEach((item, index) => {
+                const qty = item.quantity || 1
+                const itemTotal = item.price * qty
+                total += itemTotal
+                const div = document.createElement('div')
+                div.className = 'flex gap-4 bg-amber-50 rounded-2xl p-4'
+                div.innerHTML = `
+                    <img src="${item.img}" class="w-20 h-20 object-cover rounded-2xl">
+                    <div class="flex-1">
+                        <div class="flex justify-between">
+                            <h5 class="font-semibold">${item.name}</h5>
+                            <span class="font-bold">$${itemTotal}</span>
+                        </div>
+                        <p class="text-sm text-amber-600">${item.desc}</p>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center border border-amber-300 rounded-3xl">
+                                <button onclick="changeQuantity(${index}, -1)" class="w-8 h-8 flex items-center justify-center text-xl">-</button>
+                                <span class="px-6">${qty}</span>
+                                <button onclick="changeQuantity(${index}, 1)" class="w-8 h-8 flex items-center justify-center text-xl">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-600">删除</button>
+                        </div>
+                    </div>
+                `
+                container.appendChild(div)
+            })
+            document.getElementById('cart-total').innerHTML = `<span class="font-bold">$${total}</span>`
+        }
+        
+        function changeQuantity(index, delta) {
+            const item = cart[index]
+            item.quantity = Math.max(1, (item.quantity || 1) + delta)
+            renderCart()
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            renderCart()
+            updateCartCount()
+        }
+        
+        function checkout() {
+            if (cart.length === 0) return
+            alert('🎉 感谢您的订购！模拟支付成功（演示模式）。您的订单已进入厨房，预计30分钟内送达洪山区。')
+            cart = []
+            toggleCart()
+            updateCartCount()
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            menu.classList.toggle('hidden')
+        }
+        
+        function showLightbox(img) {
+            document.getElementById('lightbox').classList.remove('hidden')
+            document.getElementById('lightbox-img').src = img.src
+        }
+        
+        function hideLightbox() {
+            document.getElementById('lightbox').classList.add('hidden')
+        }
+        
+        function handleSubmit(e) {
+            e.preventDefault()
+            alert('✅ 留言已成功发送！我们将尽快与您联系。')
+            e.target.reset()
+        }
+        
+        function init() {
+            renderMenu(menuData)
+            updateCartCount()
+            console.log('%c亮亮卤肉饭网站初始化完成 ✨', 'color:#f59e0b; font-size:14px; font-weight:700')
+        }
+        
+        window.onload = init
+    </script>
+</body>
+</html>
